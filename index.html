@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Avni! 🎂</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #c44dff;
+            --accent: #ffd700;
+            --dark: #2d1b69;
+            --light: #fff0f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: var(--dark);
+        }
+
+        .step {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== MUSIC BUTTON ===== */
+        .music-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 2000;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: rgba(0,0,0,0.4);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .music-toggle:hover {
+            background: rgba(255,107,157,0.6);
+            transform: scale(1.1);
+        }
+
+        .music-toggle.playing {
+            animation: musicPulse 1s infinite;
+            border-color: var(--accent);
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(255,215,0,0); }
+        }
+
+        /* ===== STEP 1 ===== */
+        #step1 {
+            background: linear-gradient(135deg, #0c0015 0%, #1a0533 30%, #2d1b69 60%, #0c0015 100%);
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .step1-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .envelope-container {
+            perspective: 1000px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            position: relative;
+            transition: transform 0.5s;
+        }
+
+        .envelope:hover { transform: scale(1.05); }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #ff6b9d, #ff4081);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(255,107,157,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(145deg, #ff85ab, #ff6b9d);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-radius: 10px 10px 0 0;
+            transition: transform 0.6s ease;
+            transform-origin: top center;
+            z-index: 5;
+        }
+
+        .envelope.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-heart {
+            font-size: 40px;
+            color: white;
+            animation: heartBeat 1.5s infinite;
+            z-index: 1;
+            transition: opacity 0.3s;
+        }
+
+        .envelope.opened .envelope-heart { opacity: 0; }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        /* Photo coming out of envelope */
+        .envelope-photo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 78%;
+            height: 74%;
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -42%) scale(0.85);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        opacity 0.35s ease,
+                        z-index 0s linear 0.35s;
+        }
+
+        .envelope.opened .envelope-photo {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 6;
+            transform: translate(-50%, -155%) rotate(-3deg) scale(1);
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        opacity 0.35s ease,
+                        z-index 0s linear;
+        }
+
+        .envelope-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .envelope-photo-label {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 10px 8px 6px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .tap-text {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* ===== STEP 2: SINGLE PHOTO SLIDER ===== */
+        #step2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px 15px;
+        }
+
+        .memories-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 5px;
+        }
+
+        .memories-subtitle {
+            color: rgba(255,255,255,0.85);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .photo-slider-container {
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .photo-slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-slide.active-slide {
+            display: flex;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 3/4;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            background: white;
+            padding: 10px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 14px;
+        }
+
+        .photo-caption {
+            margin-top: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: white;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .photo-counter {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .photo-nav-btns {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .photo-nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .photo-nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        .photo-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .photo-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .photo-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .photo-dot.active-dot {
+            background: var(--accent);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* ===== STEP 3: CAKE ===== */
+        #step3 {
+            background: linear-gradient(135deg, #0c0015 0%, #1a0533 50%, #2d1b69 100%);
+            padding: 20px 15px;
+        }
+
+        .cake-instruction {
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .shake-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            animation: shakePhone 1s infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes shakePhone {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 380px;
+            margin: 0 auto;
+        }
+
+        .cake { position: absolute; bottom: 0; width: 100%; filter: drop-shadow(0 25px 25px rgba(0,0,0,0.45)); }
+
+        .cake-layer {
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .cake-layer-1 {
+            width: 250px; height: 78px;
+            background: linear-gradient(180deg, #ff8fb8 0%, #ff5c9c 55%, #ff2f83 100%);
+            border-radius: 14px 14px 22px 22px;
+            margin-top: -6px;
+            box-shadow: inset 0 -10px 15px rgba(0,0,0,0.12), inset 0 6px 10px rgba(255,255,255,0.35);
+        }
+
+        .cake-layer-2 {
+            width: 212px; height: 72px;
+            background: linear-gradient(180deg, #e39cf0 0%, #c168df 55%, #a83fd1 100%);
+            border-radius: 14px;
+            margin-top: -6px;
+            box-shadow: inset 0 -10px 15px rgba(0,0,0,0.12), inset 0 6px 10px rgba(255,255,255,0.35);
+        }
+
+        .cake-layer-3 {
+            width: 174px; height: 62px;
+            background: linear-gradient(180deg, #ff9fc2 0%, #ff6ba0 55%, #ff4085 100%);
+            border-radius: 14px;
+            box-shadow: inset 0 -10px 15px rgba(0,0,0,0.12), inset 0 6px 10px rgba(255,255,255,0.35);
+        }
+
+        /* Frosting swirl on top of each layer */
+        .cake-frosting {
+            position: absolute;
+            top: -14px; left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% + 6px);
+            height: 26px;
+            background: radial-gradient(circle at 10px 10px, #fff 0 9px, transparent 10px) repeat-x;
+            background-size: 26px 26px;
+            background-position: -4px 0;
+            filter: drop-shadow(0 3px 2px rgba(0,0,0,0.08));
+        }
+
+        .cake-plate {
+            width: 290px; height: 22px;
+            background: linear-gradient(180deg, #fefefe, #d9d9e3);
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.35), inset 0 -4px 6px rgba(0,0,0,0.08);
+        }
+
+        .cake-sprinkles {
+            position: absolute;
+            top: 20px; left: 0;
+            width: 100%;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cake-sprinkle {
+            width: 5px; height: 12px;
+            border-radius: 3px;
+        }
+
+        .cake-drip {
+            position: absolute;
+            top: -6px;
+            width: 16px; height: 30px;
+            border-radius: 0 0 12px 12px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15));
+        }
+
+        .cake-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 28px;
+            font-family: 'Dancing Script', cursive;
+            color: white;
+            font-size: 1.05rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.35);
+        }
+
+        .cake-cherry {
+            position: absolute;
+            top: -22px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.4rem;
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.3));
+            z-index: 3;
+        }
+
+        .candles-container {
+            position: absolute;
+            top: 42px; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .candle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .candle-stick {
+            width: 10px; height: 45px;
+            border-radius: 3px 3px 0 0;
+            box-shadow: inset -2px 0 3px rgba(0,0,0,0.15), inset 2px 0 3px rgba(255,255,255,0.4);
+        }
+
+        .candle-1 .candle-stick { background: linear-gradient(90deg, #ff6b6b, #ee5a24); }
+        .candle-2 .candle-stick { background: linear-gradient(90deg, #48dbfb, #0abde3); }
+        .candle-3 .candle-stick { background: linear-gradient(90deg, #feca57, #ff9f43); }
+        .candle-4 .candle-stick { background: linear-gradient(90deg, #55efc4, #00b894); }
+        .candle-5 .candle-stick { background: linear-gradient(90deg, #a29bfe, #6c5ce7); }
+
+        .flame-container {
+            position: relative;
+            width: 20px;
+            height: 35px;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 14px; height: 25px;
+            background: linear-gradient(0deg, #ff6b00, #ffff00, #ffcc00);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+            box-shadow: 0 0 15px #ff6b00, 0 0 30px #ff4500, 0 0 50px rgba(255,69,0,0.3);
+            transition: opacity 0.5s, height 0.5s, width 0.5s;
+        }
+
+        .flame.out { opacity: 0; height: 0; width: 0; }
+
+        .flame-inner {
+            position: absolute;
+            bottom: 2px; left: 50%;
+            transform: translateX(-50%);
+            width: 6px; height: 12px;
+            background: linear-gradient(0deg, #fff, #ffffcc);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.2s infinite alternate;
+            transition: opacity 0.5s;
+        }
+
+        .flame.out .flame-inner { opacity: 0; }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) rotate(-2deg) scale(1); }
+            50% { transform: translateX(-50%) rotate(2deg) scale(1.05, 0.95); }
+            100% { transform: translateX(-50%) rotate(-1deg) scale(0.98, 1.02); }
+        }
+
+        .birthday-message {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            background: rgba(0,0,0,0.85);
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .birthday-message.show { display: flex; }
+
+        .birthday-message h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            animation: zoomIn 1s ease;
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== STEP 4: MESSAGE ===== */
+        #step4 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px 15px;
+        }
+
+        .message-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 35px 25px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .message-card h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .message-card p {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .message-card .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .heart-divider {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 15px 0;
+        }
+
+        /* ===== STEP 5: GIFT ===== */
+        #step5 {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            padding: 30px 15px;
+        }
+
+        .gift-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            margin-bottom: 5px;
+        }
+
+        .gift-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .gift-box {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .gift-box:hover::before { left: 100%; }
+
+        .gift-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .gift-box.selected {
+            border: 3px solid var(--accent);
+            background: linear-gradient(135deg, #fff9c4, #fff);
+        }
+
+        .gift-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .gift-box h5 { font-size: 0.95rem; color: #333; margin-bottom: 5px; }
+        .gift-box p { font-size: 0.75rem; color: #888; }
+
+        .gift-ribbon {
+            position: absolute;
+            top: 10px; right: -30px;
+            background: var(--primary);
+            color: white;
+            padding: 3px 30px;
+            font-size: 0.65rem;
+            transform: rotate(45deg);
+        }
+
+        .gift-reveal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gift-reveal.show { display: flex; }
+
+        .gift-reveal-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 25px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            animation: bounceIn 0.8s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .gift-reveal-card .reveal-icon { font-size: 4rem; margin-bottom: 15px; }
+
+        .gift-reveal-card .reveal-meme-img {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 16px;
+            margin: 0 auto 12px;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .gift-reveal-card .meme-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.15rem;
+            color: var(--secondary);
+            margin-top: -5px;
+            margin-bottom: 10px;
+        }
+
+        .gift-reveal-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .gift-reveal-card p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+
+        .gift-reveal-card .troll-text {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* ===== STEP 6: PARTY FUND / QR ===== */
+        #step6 {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            padding: 30px 15px;
+        }
+
+        .fund-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.25);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .fund-card {
+            background: rgba(255,255,255,0.97);
+            border-radius: 25px;
+            padding: 30px 25px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fund-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .fund-card p {
+            color: #555;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .fund-qr-wrap {
+            background: white;
+            border: 3px dashed var(--secondary);
+            border-radius: 18px;
+            padding: 12px;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .fund-qr-wrap img {
+            width: 220px;
+            height: 220px;
+            max-width: 60vw;
+            max-height: 60vw;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .fund-note {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .nav-btn {
+            padding: 12px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 25px rgba(255,107,157,0.4);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,107,157,0.5);
+        }
+
+        .btn-glow { animation: glow 2s infinite; }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 8px 25px rgba(255,107,157,0.4); }
+            50% { box-shadow: 0 8px 40px rgba(255,107,157,0.7), 0 0 20px rgba(196,77,255,0.3); }
+        }
+
+        /* ===== FLOATING HEARTS ===== */
+        .floating-hearts {
+            position: fixed;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUp 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-10vh) rotate(720deg); }
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .progress-bar-custom {
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transition: width 0.5s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* ===== LOADING ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--dark);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hide { opacity: 0; visibility: hidden; }
+
+        .loading-heart {
+            font-size: 3rem;
+            color: var(--primary);
+            animation: heartBeat 1s infinite;
+        }
+
+        .loading-text {
+            color: white;
+            margin-top: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+        }
+
+        .loading-tap-text {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+            margin-top: 25px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.show { display: flex; }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(255,107,157,0.3);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px; right: 25px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 501;
+        }
+
+        .emoji-rain {
+            position: fixed;
+            top: -50px;
+            font-size: 2rem;
+            animation: emojiDrop linear forwards;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        @keyframes emojiDrop {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 576px) {
+            .step1-title { font-size: 2rem; }
+            .memories-title { font-size: 2rem; }
+            .birthday-message h1 { font-size: 2.5rem; }
+            .gift-title { font-size: 2rem; }
+            .message-card h2 { font-size: 2rem; }
+            .fund-title { font-size: 2rem; }
+            .envelope { width: 250px; height: 160px; }
+            .cake-container { width: 260px; height: 340px; }
+            .cake-layer-1 { width: 220px; height: 68px; }
+            .cake-layer-2 { width: 186px; height: 62px; }
+            .cake-layer-3 { width: 152px; height: 54px; }
+            .cake-plate { width: 260px; }
+            .photo-frame { max-width: 300px; }
+            .fund-qr-wrap img { width: 180px; height: 180px; }
+        }
+
+        @media (max-width: 380px) {
+            .gift-grid { gap: 12px; }
+            .photo-frame { max-width: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-heart">💖</div>
+        <div class="loading-text">Special din aa gaya...</div>
+        <!-- <div class="loading-tap-text">Avni</div> -->
+    </div>
+
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+        <i class="fas fa-volume-xmark" id="musicIcon"></i>
+    </button>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="song/song.webm" type="audio/webm">
+    </audio>
+
+    <!-- Funny Cat Sound Effect - plays instead of bg music after a gift is picked -->
+    <audio id="funnyCatAudio" preload="auto">
+        <source src="song/catlaughing.webm" type="audio/webm">
+    </audio>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar-custom" id="progressBar" style="width: 16.66%;"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ==================== STEP 1: WELCOME ==================== -->
+    <section class="step active" id="step1">
+        <div class="stars" id="stars"></div>
+        <h2 class="step1-title animate__animated animate__fadeInDown">Kisi Ka Birthday Hai! 🥳</h2>
+
+        <div class="envelope-container" onclick="openEnvelope()">
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <span class="envelope-heart">💌</span>
+                </div>
+                <div class="envelope-photo">
+                    <img src="images/firstimg.jpeg" alt="Avni">
+                    <div class="envelope-photo-label">Me & Avni 💕</div>
+                </div>
+            </div>
+        </div>
+
+        <p class="tap-text" id="tapText">👆 Envelope pe tap kar!</p>
+
+        <button class="nav-btn btn-next btn-glow mt-4" onclick="goToStep(2)" id="step1Btn" style="display:none;">
+            abhi aur bhi hai →
+        </button>
+    </section>
+
+    <!-- ==================== STEP 2: PHOTO SLIDER ==================== -->
+    <section class="step" id="step2">
+        <h2 class="memories-title animate__animated animate__fadeInDown">Yaadein 📸</h2>
+        <p class="memories-subtitle animate__animated animate__fadeIn animate__delay-1s">Humari kuch special moments ✨</p>
+
+        <div class="photo-slider-container">
+            <!-- Photo 1 -->
+            <div class="photo-slide active-slide" data-slide="1">
+                <div class="photo-frame" onclick="openLightbox(this)">
+                    <img src="images/second.jpeg" alt="Memory 1">
+                </div>
+                <div class="photo-caption">Best Friends Forever 💕</div>
+            </div>
+            <!-- Photo 2 -->
+            <div class="photo-slide" data-slide="2">
+                <div class="photo-frame" onclick="openLightbox(this)">
+                    <img src="images/third.jpeg" alt="Memory 2">
+                </div>
+                <div class="photo-caption">Crazy Times Together 🤪</div>
+            </div>
+            <!-- Photo 3 -->
+            <div class="photo-slide" data-slide="3">
+                <div class="photo-frame" onclick="openLightbox(this)">
+                    <img src="images/fourth.jpeg" alt="Memory 3">
+                </div>
+                <div class="photo-caption">Always Together 🫂</div>
+            </div>
+            <!-- Photo 4 -->
+            <div class="photo-slide" data-slide="4">
+                <div class="photo-frame" onclick="openLightbox(this)">
+                    <img src="images/fifth.jpeg" alt="Memory 4">
+                </div>
+                <div class="photo-caption">Making Memories 💫</div>
+            </div>
+            <!-- Photo 5 -->
+            <div class="photo-slide" data-slide="5">
+                <div class="photo-frame" onclick="openLightbox(this)">
+                    <img src="images/sixth.jpeg" alt="Memory 5">
+                </div>
+                <div class="photo-caption">Dosti Ka Safar 🌟</div>
+            </div>
+        </div>
+
+        <div class="photo-counter" id="photoCounter">1 / 5</div>
+
+        <div class="photo-dots" id="photoDots">
+            <div class="photo-dot active-dot"></div>
+            <div class="photo-dot"></div>
+            <div class="photo-dot"></div>
+            <div class="photo-dot"></div>
+            <div class="photo-dot"></div>
+        </div>
+
+        <div class="photo-nav-btns">
+            <button class="photo-nav-btn" id="prevPhotoBtn" onclick="changePhoto(-1)" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="photo-nav-btn" id="nextPhotoBtn" onclick="changePhoto(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <button class="nav-btn btn-next btn-glow" id="cakeBtnStep2" onclick="goToStep(3)" style="display:none;">
+            Cake Time! 🎂 →
+        </button>
+    </section>
+
+    <!-- ==================== STEP 3: CAKE ==================== -->
+    <section class="step" id="step3">
+        <h2 class="memories-title animate__animated animate__fadeInDown" style="margin-bottom: 5px;">Make a Wish! ✨</h2>
+        <p class="cake-instruction animate__animated animate__fadeIn">📱 Phone hilaa ke candles bujha!</p>
+        <div class="shake-icon" id="shakeIcon"><i class="fas fa-mobile-alt"></i></div>
+
+        <div class="cake-container">
+            <div class="candles-container" id="candlesContainer">
+                <div class="candle candle-1">
+                    <div class="flame-container">
+                        <div class="flame" id="flame1"><div class="flame-inner"></div></div>
+                    </div>
+                    <div class="candle-stick"></div>
+                </div>
+                <div class="candle candle-2">
+                    <div class="flame-container">
+                        <div class="flame" id="flame2"><div class="flame-inner"></div></div>
+                    </div>
+                    <div class="candle-stick"></div>
+                </div>
+                <div class="candle candle-3">
+                    <div class="flame-container">
+                        <div class="flame" id="flame3"><div class="flame-inner"></div></div>
+                    </div>
+                    <div class="candle-stick"></div>
+                </div>
+                <div class="candle candle-4">
+                    <div class="flame-container">
+                        <div class="flame" id="flame4"><div class="flame-inner"></div></div>
+                    </div>
+                    <div class="candle-stick"></div>
+                </div>
+                <div class="candle candle-5">
+                    <div class="flame-container">
+                        <div class="flame" id="flame5"><div class="flame-inner"></div></div>
+                    </div>
+                    <div class="candle-stick"></div>
+                </div>
+            </div>
+
+            <div class="cake" style="bottom: 20px;">
+                <div class="cake-layer cake-layer-3" style="margin: 0 auto;">
+                    <div class="cake-cherry">🍒</div>
+                    <div class="cake-frosting"></div>
+                    <div class="cake-sprinkles">
+                        <div class="cake-sprinkle" style="background:#48dbfb;"></div>
+                        <div class="cake-sprinkle" style="background:#feca57;"></div>
+                        <div class="cake-sprinkle" style="background:#ff6b6b;"></div>
+                        <div class="cake-sprinkle" style="background:#55efc4;"></div>
+                        <div class="cake-sprinkle" style="background:#a29bfe;"></div>
+                    </div>
+                </div>
+                <div class="cake-layer cake-layer-2" style="margin: 0 auto; position: relative;">
+                    <div class="cake-frosting"></div>
+                    <div class="cake-drip" style="left: 18px; background: linear-gradient(180deg,#fff,#ffe0f0);"></div>
+                    <div class="cake-drip" style="left: 58px; background: linear-gradient(180deg,#fff,#ffe0f0);"></div>
+                    <div class="cake-drip" style="right: 42px; background: linear-gradient(180deg,#fff,#ffe0f0);"></div>
+                    <div class="cake-drip" style="right: 8px; background: linear-gradient(180deg,#fff,#ffe0f0);"></div>
+                    <div class="cake-sprinkles" style="top: 18px;">
+                        <div class="cake-sprinkle" style="background:#fff;"></div>
+                        <div class="cake-sprinkle" style="background:#ffd700;"></div>
+                        <div class="cake-sprinkle" style="background:#fff;"></div>
+                        <div class="cake-sprinkle" style="background:#ff9ff3;"></div>
+                        <div class="cake-sprinkle" style="background:#fff;"></div>
+                        <div class="cake-sprinkle" style="background:#feca57;"></div>
+                    </div>
+                </div>
+                <div class="cake-layer cake-layer-1" style="margin: 0 auto; position: relative;">
+                    <div class="cake-frosting"></div>
+                    <div class="cake-text">Happy Birthday!</div>
+                    <div class="cake-drip" style="left: 28px; background: linear-gradient(180deg,#fff,#ffd6e6);"></div>
+                    <div class="cake-drip" style="left: 78px; background: linear-gradient(180deg,#fff,#ffd6e6);"></div>
+                    <div class="cake-drip" style="right: 48px; background: linear-gradient(180deg,#fff,#ffd6e6);"></div>
+                    <div class="cake-drip" style="right: 12px; background: linear-gradient(180deg,#fff,#ffd6e6);"></div>
+                </div>
+                <div class="cake-plate"></div>
+            </div>
+        </div>
+
+        <p class="text-white mt-2 small opacity-75" id="blowHint">💡 Hint: Phone ko tez se hilao ya button daba!</p>
+        <button class="btn btn-outline-light btn-sm mt-2" onclick="blowCandles()" id="blowBtn">🌬️ Candles Bujhao</button>
+
+        <div class="birthday-message" id="birthdayMessage">
+            <h1>🎉 Happy Birthday 🎉 Avni </h1>
+            <p class="text-white">Teri sab wishes poori ho! 🌟</p>
+            <button class="nav-btn btn-next mt-4" onclick="closeBirthdayMsg(); goToStep(4);">
+                Message Padh →
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== STEP 4: MESSAGE ==================== -->
+    <section class="step" id="step4">
+        <div class="message-card animate__animated animate__fadeInUp">
+            <h2>Dear Avni 💖</h2>
+            <div class="heart-divider">💕 ─── ✿ ─── 💕</div>
+            <p>Happy Birthday meri sabse pyaari dost! 🎂✨</p>
+            <p>2000 ka chalan katwati rehiyo, shauk badi cheez hai 😂</p>
+            <p>Tujhe pata hai tu mere liye kitni special hai? Tu woh insaan hai jiske saath time spend karke kabhi boring nahi lagta. Teri har ek baat pe hasna, teri bakwas sunna, teri silly jokes pe laugh karna — yeh sab mere din ki sabse acchi cheezein hai! 😂💛</p>
+            <p>Tu hamesha meri best friend rahi hai, aur hamesha rahegi. Chahe kuch bhi ho, main hamesha tere saath hoon! 🫂</p>
+            <p>Tujhe duniya ki saari khushiyan mile, tera har sapna poora ho, aur tu hamesha aise hi muskurati rahe! 🌈✨</p>
+            <p>Aur haan, apne aap ko kabhi kam mat samajhna — tu ekdum 💎 hai!</p>
+            <div class="heart-divider">🌸 ─── ✿ ─── 🌸</div>
+            <p class="signature">With lots of love,<br> 💕</p>
+        </div>
+        <button class="nav-btn btn-next btn-glow" onclick="goToStep(5)">Gift Choose Kar 🎁 →</button>
+    </section>
+
+    <!-- ==================== STEP 5: GIFT ==================== -->
+    <section class="step" id="step5">
+        <h2 class="gift-title animate__animated animate__fadeInDown">Pick Your Gift! 🎁</h2>
+        <p class="gift-subtitle animate__animated animate__fadeIn">Sirf 1 hi choose kar sakti hai... soch samajh ke! 😏</p>
+
+        <div class="gift-grid">
+            <div class="gift-box animate__animated animate__zoomIn" style="animation-delay: 0.2s;" onclick="selectGift(1)">
+                <div class="gift-ribbon">HOT 🔥</div>
+                <span class="gift-icon">🎁</span>
+                <h5>Mystery Box</h5>
+                <p>Kya hoga andar? 🤔</p>
+            </div>
+            <div class="gift-box animate__animated animate__zoomIn" style="animation-delay: 0.4s;" onclick="selectGift(2)">
+                <div class="gift-ribbon">VIP ⭐</div>
+                <span class="gift-icon">💎</span>
+                <h5>Premium Gift</h5>
+                <p>Bohot expensive hai 💰</p>
+            </div>
+            <div class="gift-box animate__animated animate__zoomIn" style="animation-delay: 0.6s;" onclick="selectGift(3)">
+                <div class="gift-ribbon">NEW ✨</div>
+                <span class="gift-icon">🌹</span>
+                <h5>Special Surprise</h5>
+                <p>Dil se diya hai ❤️</p>
+            </div>
+            <div class="gift-box animate__animated animate__zoomIn" style="animation-delay: 0.8s;" onclick="selectGift(4)">
+                <div class="gift-ribbon">RARE 🦄</div>
+                <span class="gift-icon">👑</span>
+                <h5>Royal Gift</h5>
+                <p>Queens ke liye 👸</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STEP 6: PARTY FUND / QR ==================== -->
+    <section class="step" id="step6">
+        <h2 class="fund-title animate__animated animate__fadeInDown">Ek Chhoti Si Request 🥺💸</h2>
+        <div class="fund-card animate__animated animate__fadeInUp">
+            <p>Waise toh tera asli gift teri dosti hai... par party toh khud se nahi ho jaayegi na! 😅<br>
+            Thoda sa contribute kar de party fund mein, neeche wala QR scan karke! 🎉</p>
+            <div class="fund-qr-wrap">
+                <img src="images/myqr.jpeg" alt="Party Fund QR Code" onerror="this.onerror=null;this.src='images/qr.png';">
+            </div>
+            <p class="fund-note">Jitna dil kare utna daal de! 💕</p>
+            <button class="nav-btn btn-next btn-glow" onclick="restartParty()">🔄 Phir se Dekh!</button>
+        </div>
+    </section>
+
+    <!-- Gift Reveal Modal -->
+    <div class="gift-reveal" id="giftReveal">
+        <div class="gift-reveal-card" id="giftRevealCard"></div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" src="" alt="Photo">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== GLOBALS =====
+        let currentStep = 1;
+        const totalSteps = 6;
+        let candlesBlown = false;
+        let giftSelected = false;
+        let envelopeOpened = false;
+        let currentPhoto = 1;
+        const totalPhotos = 5;
+        let musicPlaying = false;
+
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.5;
+
+        // ===== MUSIC CONTROLS =====
+        function startMusic() {
+            bgMusic.play().then(() => {
+                musicPlaying = true;
+                document.getElementById('musicIcon').className = 'fas fa-volume-high';
+                document.getElementById('musicToggle').classList.add('playing');
+            }).catch(err => {
+                console.log('Autoplay blocked, need user gesture');
+            });
+        }
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicPlaying = false;
+                document.getElementById('musicIcon').className = 'fas fa-volume-xmark';
+                document.getElementById('musicToggle').classList.remove('playing');
+            } else {
+                startMusic();
+            }
+        }
+
+        // ===== LOADING SCREEN - TAP TO START + PLAY MUSIC =====
+        document.getElementById('loadingScreen').addEventListener('click', function () {
+            this.classList.add('hide');
+            createStars();
+            startFloatingHearts();
+            startMusic(); // Play music on first user tap
+        });
+
+        // Fallback: auto hide after 4s if no tap
+        setTimeout(() => {
+            const ls = document.getElementById('loadingScreen');
+            if (!ls.classList.contains('hide')) {
+                ls.classList.add('hide');
+                createStars();
+                startFloatingHearts();
+            }
+        }, 4000);
+
+        // ===== CREATE STARS =====
+        function createStars() {
+            const c = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.width = Math.random() * 3 + 1 + 'px';
+                s.style.height = s.style.width;
+                s.style.animationDelay = Math.random() * 3 + 's';
+                s.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                c.appendChild(s);
+            }
+        }
+
+        // ===== FLOATING HEARTS =====
+        function startFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const emojis = ['💖', '💕', '✨', '🌟', '💝', '🎀', '🌸', '💫'];
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.className = 'floating-heart';
+                h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                h.style.left = Math.random() * 100 + '%';
+                h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                h.style.animationDelay = Math.random() * 2 + 's';
+                h.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+                container.appendChild(h);
+                setTimeout(() => h.remove(), 7000);
+            }, 600);
+        }
+
+        // ===== ENVELOPE =====
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+
+            document.getElementById('envelope').classList.add('opened');
+            document.getElementById('tapText').style.display = 'none';
+
+            setTimeout(() => {
+                document.getElementById('step1Btn').style.display = 'inline-block';
+                document.getElementById('step1Btn').classList.add('animate__animated', 'animate__fadeInUp');
+                confetti({
+                    particleCount: 50,
+                    spread: 60,
+                    origin: { y: 0.7 },
+                    colors: ['#ff6b9d', '#c44dff', '#ffd700']
+                });
+            }, 1000);
+        }
+
+        // ===== STEP NAVIGATION =====
+        function goToStep(step) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).style.display = 'none';
+
+            currentStep = step;
+            const ns = document.getElementById(`step${currentStep}`);
+            ns.style.display = 'flex';
+            ns.classList.add('active');
+
+            document.getElementById('progressBar').style.width = (currentStep / totalSteps) * 100 + '%';
+
+            window.scrollTo(0, 0);
+
+            if (step === 2) triggerEmojiRain();
+            if (step === 3) initShakeDetection();
+            if (step === 5) {
+                confetti({ particleCount: 80, spread: 100, origin: { y: 0.6 } });
+            }
+            if (step === 6) {
+                confetti({ particleCount: 60, spread: 90, origin: { y: 0.6 }, colors: ['#43cea2', '#185a9d', '#ffd700'] });
+            }
+        }
+
+        // ===== PHOTO SLIDER =====
+        function changePhoto(direction) {
+            const prev = currentPhoto;
+            currentPhoto += direction;
+
+            if (currentPhoto < 1) currentPhoto = 1;
+            if (currentPhoto > totalPhotos) currentPhoto = totalPhotos;
+
+            // Update slides
+            document.querySelectorAll('.photo-slide').forEach(s => s.classList.remove('active-slide'));
+            document.querySelector(`.photo-slide[data-slide="${currentPhoto}"]`).classList.add('active-slide');
+
+            // Update counter
+            document.getElementById('photoCounter').textContent = `${currentPhoto} / ${totalPhotos}`;
+
+            // Update dots
+            document.querySelectorAll('.photo-dot').forEach((d, i) => {
+                d.classList.toggle('active-dot', i + 1 === currentPhoto);
+            });
+
+            // Update buttons
+            document.getElementById('prevPhotoBtn').disabled = currentPhoto === 1;
+            document.getElementById('nextPhotoBtn').disabled = currentPhoto === totalPhotos;
+
+            // Show "Cake Time" button on last photo
+            if (currentPhoto === totalPhotos) {
+                setTimeout(() => {
+                    const btn = document.getElementById('cakeBtnStep2');
+                    btn.style.display = 'inline-block';
+                    btn.classList.add('animate__animated', 'animate__fadeInUp');
+                }, 500);
+            }
+        }
+
+        // ===== EMOJI RAIN =====
+        function triggerEmojiRain() {
+            const emojis = ['📸', '💖', '🎉', '✨', '🌟', '💕', '🎀', '🌈'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const e = document.createElement('div');
+                    e.className = 'emoji-rain';
+                    e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    e.style.left = Math.random() * 100 + 'vw';
+                    e.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(e);
+                    setTimeout(() => e.remove(), 4000);
+                }, i * 150);
+            }
+        }
+
+        // ===== SHAKE DETECTION =====
+        let shakeThreshold = 15;
+        let lastX, lastY, lastZ;
+        let shakeCount = 0;
+
+        function initShakeDetection() {
+            if (window.DeviceMotionEvent) {
+                window.addEventListener('devicemotion', handleShake);
+            }
+        }
+
+        function handleShake(event) {
+            if (candlesBlown) return;
+            const a = event.accelerationIncludingGravity;
+            if (!a) return;
+
+            if (lastX !== undefined) {
+                const d = Math.abs(a.x - lastX) + Math.abs(a.y - lastY) + Math.abs(a.z - lastZ);
+                if (d > shakeThreshold) {
+                    shakeCount++;
+                    if (shakeCount >= 3) blowCandles();
+                }
+            }
+            lastX = a.x; lastY = a.y; lastZ = a.z;
+        }
+
+        // ===== BLOW CANDLES =====
+        function blowCandles() {
+            if (candlesBlown) return;
+            candlesBlown = true;
+
+            for (let i = 1; i <= 5; i++) {
+                setTimeout(() => {
+                    document.getElementById(`flame${i}`).classList.add('out');
+                }, i * 300);
+            }
+
+            document.getElementById('blowBtn').style.display = 'none';
+            document.getElementById('blowHint').style.display = 'none';
+            document.getElementById('shakeIcon').style.display = 'none';
+
+            setTimeout(() => {
+                document.getElementById('birthdayMessage').classList.add('show');
+
+                const end = Date.now() + 3000;
+                const frame = () => {
+                    confetti({ particleCount: 7, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff6b9d', '#c44dff', '#ffd700', '#ff4081', '#00bcd4'] });
+                    confetti({ particleCount: 7, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff6b9d', '#c44dff', '#ffd700', '#ff4081', '#00bcd4'] });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                };
+                frame();
+            }, 2000);
+        }
+
+        function closeBirthdayMsg() {
+            document.getElementById('birthdayMessage').classList.remove('show');
+        }
+
+        // ===== LIGHTBOX =====
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightbox').classList.add('show');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+        }
+
+        // ===== GIFT DATA (icon/text used as fallback, image+caption shown when present) =====
+        const giftReveals = {
+            1: {
+                icon: '👑', title: 'Tera Asli Gift! 🐱',
+                image: 'images/gift1.jpeg',
+                caption: 'Tere liye ek pyari si billi meri taraf se 🐱💕',
+                text: '', troll: ''
+            },
+            2: {
+                icon: '👑', title: 'Tera Asli Gift! 🐱',
+                image: 'images/gift2.jpeg',
+                caption: 'Tere liye ek pyari si billi meri taraf se 🐱💕',
+                text: '', troll: ''
+            },
+            3: {
+                icon: '👑', title: 'Tera Asli Gift! 🐱',
+                image: 'images/gift3.jpg',
+                caption: 'Tere liye ek pyari si billi meri taraf se 🐱💕',
+                text: '', troll: ''
+            },
+            4: {
+                icon: '👑', title: 'Tera Asli Gift! 🐱',
+                image: 'images/gift4.jpg',
+                caption: 'Tere liye ek pyari si billi meri taraf se 🐱💕',
+                text: '', troll: ''
+            }
+        };
+
+        // ===== GIFT SELECTION =====
+        function selectGift(n) {
+            if (giftSelected) {
+                showToast('Arre! Ek hi gift choose kar sakti hai! 😜');
+                return;
+            }
+            giftSelected = true;
+
+            document.querySelectorAll('.gift-box').forEach((b, i) => {
+                if (i + 1 === n) {
+                    b.classList.add('selected');
+                    b.style.transform = 'scale(1.05)';
+                } else {
+                    b.style.opacity = '0.4';
+                    b.style.pointerEvents = 'none';
+                }
+            });
+
+            setTimeout(() => {
+                const g = giftReveals[n];
+
+                // Show the image if this gift has one, otherwise fall back to the emoji icon
+                const imageHtml = g.image
+                    ? `<img src="${g.image}" alt="${g.title}" class="reveal-meme-img">`
+                    : `<div class="reveal-icon">${g.icon}</div>`;
+                const captionHtml = g.caption ? `<p class="meme-caption">${g.caption}</p>` : '';
+                const textHtml = g.text ? `<p>${g.text}</p>` : '';
+                const trollHtml = g.troll ? `<p class="troll-text">${g.troll}</p>` : '';
+
+                document.getElementById('giftRevealCard').innerHTML = `
+                    ${imageHtml}
+                    ${captionHtml}
+                    <h3>${g.title}</h3>
+                    ${textHtml}
+                    ${trollHtml}
+                    <div style="margin-top: 20px;">
+                        <button class="nav-btn btn-next" onclick="closeGiftReveal()" style="font-size: 0.85rem;">😂 Okay Okay! 💕</button>
+                    </div>
+                `;
+                document.getElementById('giftReveal').classList.add('show');
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: ['#ff6b9d', '#c44dff', '#ffd700'] });
+
+                // Stop the background song and play the funny cat song instead
+                if (g.image) {
+                    bgMusic.pause();
+                    const catAudio = document.getElementById('funnyCatAudio');
+                    catAudio.currentTime = 0;
+                    catAudio.loop = true;
+                    catAudio.play().catch(err => console.log('Funny cat audio blocked:', err));
+                }
+            }, 1500);
+        }
+
+        function closeGiftReveal() {
+            document.getElementById('giftReveal').classList.remove('show');
+            setTimeout(showFinalMessage, 500);
+        }
+
+        function showFinalMessage() {
+            document.getElementById('giftRevealCard').innerHTML = `
+                <div style="font-size: 4rem; margin-bottom: 15px;">🎂💖🎉</div>
+                <h3 style="font-size: 1.8rem; color: #ff6b9d;">Happy Birthday Avni!</h3>
+                <p style="margin-top: 15px; color: #666; line-height: 1.8;">
+                    Gift mein kuch nahi tha toh kya hua...<br>
+                    Teri sabse acchi dost ne tere liye yeh poori website banayi hai! 😤💕<br><br>
+                    Isse zyada kya du? Mera pyaar le! 🥺❤️<br><br>
+                    <strong>Tu hamesha khush reh, muskurati reh!</strong> 🌈✨
+                </p>
+                <div style="font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: #c44dff; margin-top: 20px;">
+                    Forever Yours,<br>Best Friend 💝
+                </div>
+                <button class="nav-btn btn-next mt-3" onclick="closeFinalMessageToFund()" style="font-size: 0.85rem;">Ek Aur Baat Hai... →</button>
+            `;
+            document.getElementById('giftReveal').classList.add('show');
+
+            const end = Date.now() + 4000;
+            const frame = () => {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff6b9d', '#c44dff', '#ffd700'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff6b9d', '#c44dff', '#ffd700'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            };
+            frame();
+        }
+
+        function closeFinalMessageToFund() {
+            document.getElementById('giftReveal').classList.remove('show');
+            goToStep(6);
+        }
+
+        function restartParty() {
+            document.getElementById('giftReveal').classList.remove('show');
+            giftSelected = false;
+            candlesBlown = false;
+            envelopeOpened = false;
+            shakeCount = 0;
+            currentPhoto = 1;
+
+            document.querySelectorAll('.gift-box').forEach(b => {
+                b.classList.remove('selected');
+                b.style.opacity = '1';
+                b.style.pointerEvents = 'auto';
+                b.style.transform = '';
+            });
+
+            for (let i = 1; i <= 5; i++) document.getElementById(`flame${i}`).classList.remove('out');
+            document.getElementById('blowBtn').style.display = '';
+            document.getElementById('blowHint').style.display = '';
+            document.getElementById('shakeIcon').style.display = '';
+            document.getElementById('envelope').classList.remove('opened');
+            document.getElementById('step1Btn').style.display = 'none';
+            document.getElementById('tapText').style.display = '';
+            document.getElementById('cakeBtnStep2').style.display = 'none';
+
+            // Reset photo slider
+            document.querySelectorAll('.photo-slide').forEach(s => s.classList.remove('active-slide'));
+            document.querySelector('.photo-slide[data-slide="1"]').classList.add('active-slide');
+            document.getElementById('photoCounter').textContent = '1 / 5';
+            document.querySelectorAll('.photo-dot').forEach((d, i) => d.classList.toggle('active-dot', i === 0));
+            document.getElementById('prevPhotoBtn').disabled = true;
+            document.getElementById('nextPhotoBtn').disabled = false;
+
+            // Stop the cat song and resume the normal background song
+            const catAudio = document.getElementById('funnyCatAudio');
+            catAudio.pause();
+            catAudio.currentTime = 0;
+            catAudio.loop = false;
+            if (musicPlaying) bgMusic.play().catch(() => {});
+
+            goToStep(1);
+        }
+
+        // ===== TOAST =====
+        function showToast(message) {
+            const t = document.createElement('div');
+            t.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);color:white;padding:12px 25px;border-radius:50px;z-index:9999;font-size:0.9rem;backdrop-filter:blur(10px);box-shadow:0 5px 20px rgba(0,0,0,0.3);animation:fadeInDown 0.5s ease;`;
+            t.textContent = message;
+            document.body.appendChild(t);
+            setTimeout(() => {
+                t.style.opacity = '0';
+                t.style.transition = 'opacity 0.5s';
+                setTimeout(() => t.remove(), 500);
+            }, 2500);
+        }
+
+        // ===== iOS MOTION PERMISSION =====
+        document.addEventListener('click', () => {
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                DeviceMotionEvent.requestPermission().then(r => {
+                    if (r === 'granted') window.addEventListener('devicemotion', handleShake);
+                }).catch(console.error);
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>
